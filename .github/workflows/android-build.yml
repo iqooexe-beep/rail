@@ -30,11 +30,29 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Verify Java
-        run: java -version
-
       - name: Generate Android project
         run: flutter create --platforms=android --org com.railfastbd --project-name railfast_bd .
+
+      - name: Add Android Internet permission
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path("android/app/src/main/AndroidManifest.xml")
+          content = path.read_text()
+
+          permission = '<uses-permission android:name="android.permission.INTERNET" />'
+
+          if permission not in content:
+              index = content.find(">", content.find("<manifest"))
+              if index == -1:
+                  raise SystemExit("Android manifest opening tag not found")
+
+              content = content[:index + 1] + "\n    " + permission + content[index + 1:]
+              path.write_text(content)
+
+          print("Internet permission configured successfully.")
+          PY
 
       - name: Install dependencies
         run: flutter pub get
