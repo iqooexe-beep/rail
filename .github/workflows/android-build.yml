@@ -18,17 +18,20 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v4
 
-      - name: Set up Java
+      - name: Set up Java 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
+
+      - name: Verify Java
+        run: java -version
 
       - name: Generate Android project
         run: flutter create --platforms=android --org com.railfastbd --project-name railfast_bd .
