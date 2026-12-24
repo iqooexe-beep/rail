@@ -9,7 +9,10 @@ void main() {
 
   testWidgets('RailFast BD dashboard renders', (tester) async {
     await tester.pumpWidget(const RailFastApp());
-    await tester.pumpAndSettle();
+
+    // Allow the first frame and asynchronous initialization.
+    await tester.pump(const Duration(seconds: 2));
+
     expect(find.text('RailFast BD'), findsOneWidget);
     expect(find.text('Open official booking'), findsOneWidget);
   });
